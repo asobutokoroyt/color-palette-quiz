@@ -66,6 +66,7 @@
 .challengeTitle{text-align:center}
 .challengeTitle p{font-size:13px;color:var(--t-muted);font-weight:800;font-variant-numeric:tabular-nums}
 .challengeTitle h1{font-size:clamp(20px,2.6vw,32px);font-weight:900;margin-top:2px}
+.challengeSide{display:flex;align-items:center;gap:8px}
 .challengeScore{font-size:14px;font-weight:800;color:var(--t-muted);background:var(--t-paper);border:1px solid var(--t-line);border-radius:999px;padding:7px 16px}
 .challengeScore strong{font-size:20px;color:var(--t-ink);margin-left:4px;font-variant-numeric:tabular-nums}
 .challengeBody{flex:1;width:min(100%,1000px);margin:0 auto;display:flex;flex-direction:column;gap:12px;min-height:0}
@@ -90,12 +91,6 @@
 .challengeForm input:disabled{background:#f3efe6}
 .challengeForm .button{min-height:54px;padding:10px 20px;font-size:15px}
 #challengeNextBtn{min-width:180px}
-.judgeMark{position:absolute;inset:0;display:grid;place-items:center;font-size:min(36vh,260px);font-weight:900;line-height:1;pointer-events:none;opacity:0;text-shadow:0 4px 0 #fff,0 0 24px #fff}
-.judgeMark.isCorrect{color:var(--t-red)}
-.judgeMark.isWrong{color:var(--t-blue)}
-.judgeMark.show{animation:judge 1.3s ease-out forwards}
-.judgeMark.isWrong.show{animation-duration:.9s}
-@keyframes judge{0%{opacity:0;transform:scale(.4)}18%{opacity:1;transform:scale(1.08)}30%{transform:scale(1)}75%{opacity:1}100%{opacity:0}}
 .challengeView .stageCredit{text-align:center;font-size:11px;margin:0}
 
 /* 結果 */

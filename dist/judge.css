@@ -1,0 +1,21 @@
+/* ○×の表示と効果音のボタン（操作画面・回答者用画面で共通。theme.css の後に読み込む） */
+.judgeMark{position:absolute;inset:0;display:grid;place-items:center;font-size:min(36vh,260px);font-weight:900;line-height:1;pointer-events:none;opacity:0;text-shadow:0 4px 0 #fff,0 0 24px #fff}
+.judgeMark.isCorrect{color:var(--t-red)}
+.judgeMark.isWrong{color:var(--t-blue)}
+.judgeMark.show{animation:judge 1.3s ease-out forwards}
+.judgeMark.isWrong.show{animation-duration:.9s}
+@keyframes judge{0%{opacity:0;transform:scale(.4)}18%{opacity:1;transform:scale(1.08)}30%{transform:scale(1)}75%{opacity:1}100%{opacity:0}}
+#stageView .stageArt,.audienceView .stageArt{position:relative;overflow:hidden}
+.audienceView .judgeMark{font-size:min(48vh,360px)}
+/* クレジット行：Twemoji の部分は絵文字の問題のときだけ。効果音は常に出す */
+.stageCredit .seCredit{white-space:nowrap}
+.stageCredit span:not([hidden])+.seCredit:before{content:" ・ "}
+.soundToggle{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1px solid var(--t-line);border-radius:999px;background:var(--t-paper);color:var(--t-ink);font-weight:800;font-size:13px;white-space:nowrap}
+.soundToggle[aria-pressed="false"]{color:var(--t-muted);background:#efe9dc}
+.hostJudge{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:10px 14px;background:var(--t-paper);border:1px solid var(--t-line);border-radius:6px}
+.hostJudge strong{font-size:14px;margin-right:4px}
+.hostJudge .button{min-height:46px;min-width:120px;font-size:17px;font-weight:900;background:#fff;border:2px solid var(--t-line)}
+.hostJudge .judgeO{color:var(--t-red);border-color:var(--t-red)}
+.hostJudge .judgeX{color:var(--t-blue);border-color:var(--t-blue)}
+.hostJudge small{color:var(--t-muted);font-size:12px}
+.soundUnlock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;padding:10px 18px;border:0;border-radius:999px;background:var(--t-ink);color:#fff;font:inherit;font-size:14px;font-weight:800;box-shadow:0 6px 18px #0004}

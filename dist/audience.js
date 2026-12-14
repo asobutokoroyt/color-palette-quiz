@@ -33,15 +33,30 @@ function showFrame(frame){
     root.append(chip);
   }
 }
+async function showJudge(message){
+  if(!["correct","wrong"].includes(message.kind))return;
+  QuizSound.flash($("audienceJudgeMark"),message.kind);
+  if(!message.sound)return;
+  const result=await QuizSound.play(message.kind,{force:true});
+  if(result==="blocked"){
+    $("audienceSoundUnlock").hidden=false;
+    if(window.opener&&!window.opener.closed)window.opener.postMessage({type:"color-reveal-sound-blocked",kind:message.kind},messageTargetOrigin);
+  }
+}
 window.addEventListener("message",event=>{
   if(!allowedOrigins.includes(event.origin)||event.source!==window.opener)return;
   const message=event.data;
   if(message?.type==="color-reveal-frame")showFrame(message.frame);
-  if(message?.type==="color-reveal-hold")showWaiting();
+  if(message?.type==="color-reveal-hold"){showWaiting();$("audienceJudgeMark").hidden=true;}
+  if(message?.type==="color-reveal-judge")showJudge(message);
 });
+// 一度クリックやキー操作があれば、以降はこの画面で効果音を鳴らせる
+for(const type of ["pointerdown","keydown"])window.addEventListener(type,()=>{$("audienceSoundUnlock").hidden=true;},true);
+$("audienceSoundUnlock").addEventListener("click",()=>{$("audienceSoundUnlock").hidden=true;});
+QuizSound.preload();
 window.addEventListener("keydown",event=>{
   if(event.repeat||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target?.isContentEditable||["INPUT","TEXTAREA","SELECT"].includes(event.target?.tagName))return;
-  const command=event.key==="ArrowRight"?"next":event.key==="ArrowLeft"?"previous":null;
+  const command={ArrowRight:"next",ArrowLeft:"previous",o:"correct",x:"wrong"}[event.key]||null;
   if(!command||!window.opener||window.opener.closed)return;
   event.preventDefault();
   window.opener.postMessage({type:"color-reveal-command",command},messageTargetOrigin);

@@ -265,6 +265,13 @@ function renderStage(){
   if(state.navigating)for(const chip of $("stagePalette").children)chip.disabled=true;
   publishStage();
 }
+// 司会の判定（○×）。回答者用画面が開いていればそちらで○×と効果音を出し、開いていなければこの画面で鳴らす
+function hostJudge(kind){
+  if($("stageView").hidden||state.navigating||!["correct","wrong"].includes(kind))return;
+  QuizSound.flash($("stageJudgeMark"),kind);
+  if(audienceWindow&&!audienceWindow.closed)sendAudience({type:"color-reveal-judge",kind,sound:QuizSound.enabled()});
+  else QuizSound.play(kind);
+}
 function sendAudience(message){
   if(!audienceWindow||audienceWindow.closed)return;
   try{audienceWindow.postMessage(message,messageTargetOrigin);}catch{}
@@ -669,7 +676,7 @@ for(const [id,direction] of [["catalogPrevBtn",-1],["catalogNextBtn",1]]){
   $(id).addEventListener("click",()=>{catalogPage+=direction;renderCandidates();$("candidateList").scrollTop=0;});
 }
 $("copyCreditBtn").addEventListener("click",async()=>{
-  const credit="絵文字画像：Twemoji（CC BY 4.0） https://github.com/jdecked/twemoji ｜ライセンス：https://creativecommons.org/licenses/by/4.0/ ｜クイズ用に色の解析・色別表示を行っています。";
+  const credit="絵文字画像：Twemoji（CC BY 4.0） https://github.com/jdecked/twemoji ｜ライセンス：https://creativecommons.org/licenses/by/4.0/ ｜クイズ用に色の解析・色別表示を行っています。｜効果音：効果音ラボ https://soundeffect-lab.info/";
   try{await navigator.clipboard.writeText(credit);note("動画用クレジットをコピーしました。");}
   catch{note("コピーできませんでした。画面下のTwemojiのクレジットを概要欄に記載してください。");}
 });
@@ -700,6 +707,8 @@ $("trialResetBtn").addEventListener("click",()=>{
 $("undoBtn").addEventListener("click",()=>{const last=state.history.pop();if(last!==undefined)state.revealedStage.delete(last);renderStage();});
 $("resetBtn").addEventListener("click",()=>{state.stagePhase="palette";state.revealedStage.clear();showAllTrial();state.history=[];state.answerVisible=false;renderStage();});
 $("revealBtn").addEventListener("click",()=>{state.stagePhase="revealing";state.groups.forEach((_,i)=>state.revealedStage.add(i));state.history=[];renderStage();});
+$("hostCorrectBtn").addEventListener("click",()=>hostJudge("correct"));
+$("hostWrongBtn").addEventListener("click",()=>hostJudge("wrong"));
 $("answerBtn").addEventListener("click",()=>{state.answerVisible=!state.answerVisible;renderStage();});
 $("backBtn").addEventListener("click",()=>showView("titleView"));
 $("fullscreenBtn").addEventListener("click",()=>{if(document.fullscreenElement)document.exitFullscreen();else $("stageView").requestFullscreen?.();});
@@ -707,10 +716,12 @@ function handleQuestionKey(key){
   if($("stageView").hidden)return;
   if(key==="ArrowRight")goToPlaylistQuestion(state.playlistIndex+1);
   if(key==="ArrowLeft")goToPlaylistQuestion(state.playlistIndex-1);
+  if(key==="o"||key==="O")hostJudge("correct");
+  if(key==="x"||key==="X")hostJudge("wrong");
 }
 document.addEventListener("keydown",event=>{
   if($("stageView").hidden||event.repeat||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target?.isContentEditable||["INPUT","TEXTAREA","SELECT"].includes(event.target?.tagName))return;
-  if(event.key==="ArrowRight"||event.key==="ArrowLeft"){event.preventDefault();handleQuestionKey(event.key);}
+  if(["ArrowRight","ArrowLeft","o","x"].includes(event.key)){event.preventDefault();handleQuestionKey(event.key);}
 });
 window.addEventListener("message",event=>{
   if(!acceptedMessageOrigins.includes(event.origin)||event.source!==audienceWindow)return;
@@ -718,7 +729,12 @@ window.addEventListener("message",event=>{
     $("audienceStatus").textContent="回答者用ウィンドウを画面共有してください。操作はこの画面で行えます。";
     if($("stageView").hidden)sendAudience({type:"color-reveal-hold"});else publishStage();
   }
-  if(event.data?.type==="color-reveal-command")handleQuestionKey(event.data.command==="next"?"ArrowRight":event.data.command==="previous"?"ArrowLeft":"");
+  if(event.data?.type==="color-reveal-command")handleQuestionKey({next:"ArrowRight",previous:"ArrowLeft",correct:"o",wrong:"x"}[event.data.command]||"");
+  // 回答者用画面がまだ一度も操作されておらず、ブラウザが音を止めたとき：今回はこの画面で鳴らし、案内を出す
+  if(event.data?.type==="color-reveal-sound-blocked"&&["correct","wrong"].includes(event.data.kind)){
+    QuizSound.play(event.data.kind,{force:true});
+    $("audienceStatus").textContent="回答者用画面ではまだ効果音を鳴らせません。回答者用画面を一度クリックしてください（今回はこの画面で鳴らしました）。";
+  }
 });
 window.addEventListener("beforeunload",event=>{
   if(!queueHasUnsavedChanges())return;

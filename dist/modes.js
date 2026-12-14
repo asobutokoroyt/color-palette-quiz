@@ -339,11 +339,11 @@ $("goCreateBtn").addEventListener("click",()=>showView("setupView"));
 
 /* ---------- 挑戦モード ---------- */
 const REVEAL_STEP_MS=420;
-const challenge={list:[],index:0,results:[],q:null,phase:"palette",revealed:new Set(),lastRevealed:-1,solved:false,finished:false,busy:false,attempts:0,solvedAt:0,token:0,markTimer:null};
+const challenge={list:[],index:0,results:[],q:null,phase:"palette",revealed:new Set(),lastRevealed:-1,solved:false,finished:false,busy:false,attempts:0,solvedAt:0,token:0};
 const challengeCanvas=$("challengeCanvas"),challengeCtx=challengeCanvas.getContext("2d");
 const workCanvas=document.createElement("canvas"),workCtx=workCanvas.getContext("2d",{willReadFrequently:true});
 
-function stopChallengeTimers(){challenge.token++;challenge.busy=false;clearTimeout(challenge.markTimer);}
+function stopChallengeTimers(){challenge.token++;challenge.busy=false;}
 async function decodePixels(src){
   const image=new Image();
   image.src=window.COLOR_REVEAL_PACKAGE?.assets?.[src]||src;
@@ -418,10 +418,9 @@ function popArt(){
   const art=$("challengeArt");art.classList.remove("don");void art.offsetWidth;art.classList.add("don");
 }
 function showJudge(correct){
-  const mark=$("judgeMark");clearTimeout(challenge.markTimer);
-  mark.hidden=false;mark.className="judgeMark "+(correct?"isCorrect":"isWrong");
-  mark.textContent=correct?"○":"×";void mark.offsetWidth;mark.classList.add("show");
-  challenge.markTimer=setTimeout(()=>{mark.hidden=true;},correct?1300:900);
+  const kind=correct?"correct":"wrong";
+  QuizSound.flash($("judgeMark"),kind);
+  QuizSound.play(kind);
 }
 async function loadChallengeQuestion(index){
   const token=++challenge.token;
@@ -546,6 +545,14 @@ document.addEventListener("keydown",event=>{
 });
 $("resultTitleBtn").addEventListener("click",()=>showView("titleView"));
 $("resultRetryBtn").addEventListener("click",()=>{if(lastStart)startMode({...lastStart,mode:"challenge"});});
+
+/* ---------- 効果音のオン・オフ（挑戦モード・司会モード共通の設定） ---------- */
+function renderSoundToggles(){for(const id of ["challengeSoundBtn","stageSoundBtn"])QuizSound.renderToggle($(id));}
+for(const id of ["challengeSoundBtn","stageSoundBtn"]){
+  $(id).addEventListener("click",()=>{QuizSound.setEnabled(!QuizSound.enabled());renderSoundToggles();});
+}
+window.addEventListener("storage",event=>{if(event.key==="colorRevealQuiz.sound")renderSoundToggles();});
+QuizSound.preload();renderSoundToggles();
 
 /* ---------- 起動 ---------- */
 renderQueue();renderSavedSets();renderTitle();

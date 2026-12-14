@@ -8,15 +8,18 @@
   <link rel="stylesheet" href="style.css?v=13">
   <link rel="stylesheet" href="audience.css?v=4">
   <link rel="stylesheet" href="theme.css?v=1">
-  <script src="audience.js?v=4" defer></script>
+  <link rel="stylesheet" href="judge.css?v=2">
+  <script src="sound.js?v=1" defer></script>
+  <script src="audience.js?v=5" defer></script>
 </head>
 <body>
   <main class="stageView audienceView">
     <header class="audienceHeader"><span id="audienceNumber"></span><span id="audienceWaiting" role="status">準備中</span></header>
-    <div class="stageArt"><img id="audienceImage" alt="少しずつ表示されるクイズ画像" hidden></div>
+    <div class="stageArt"><img id="audienceImage" alt="少しずつ表示されるクイズ画像" hidden><div id="audienceJudgeMark" class="judgeMark" aria-hidden="true" hidden></div></div>
     <div id="audiencePalette" class="stagePalette" aria-label="画像に使われている色"></div>
     <div id="audienceAnswer" class="answerCard" role="status" aria-label="正解" aria-live="polite" hidden><strong id="audienceAnswerText"></strong></div>
-    <p id="audienceCredit" class="stageCredit" hidden><a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer">Twemoji</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+    <p class="stageCredit"><span id="audienceCredit" hidden><a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer">Twemoji</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span><span class="seCredit">効果音 <a href="https://soundeffect-lab.info/" target="_blank" rel="noopener noreferrer">効果音ラボ</a></span></p>
   </main>
+  <button id="audienceSoundUnlock" class="soundUnlock" type="button" hidden>🔊 この画面を一度クリックすると効果音が鳴るようになります</button>
 </body>
 </html>

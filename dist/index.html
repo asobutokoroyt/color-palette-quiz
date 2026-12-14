@@ -10,10 +10,12 @@
   <link rel="stylesheet" href="ui-polish.css?v=3">
   <link rel="stylesheet" href="theme.css?v=2">
   <link rel="stylesheet" href="layout.css?v=1">
-  <link rel="stylesheet" href="modes.css?v=2">
+  <link rel="stylesheet" href="modes.css?v=3">
+  <link rel="stylesheet" href="judge.css?v=2">
   <script src="bundle-data.js"></script>
-  <script src="app.js?v=19-file1" defer></script>
-  <script src="modes.js?v=3" defer></script>
+  <script src="sound.js?v=1" defer></script>
+  <script src="app.js?v=21-credit1" defer></script>
+  <script src="modes.js?v=4" defer></script>
 </head>
 <body>
   <main id="titleView" class="titleView">
@@ -30,7 +32,7 @@
       </nav>
       <p class="titleCount"><span id="titleTotal">1364</span>問収録 ・ 保存した問題群 <span id="titleSetCount">0</span>件</p>
     </div>
-    <p class="siteNote titleNote">絵文字・追加した旗の画像：<a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer">Twemoji</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）。動画に使うときは概要欄にも出典を載せてください。</p>
+    <p class="siteNote titleNote">絵文字・追加した旗の画像：<a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer">Twemoji</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）。効果音：<a href="https://soundeffect-lab.info/" target="_blank" rel="noopener noreferrer">効果音ラボ</a>。動画に使うときは概要欄にも出典を載せてください。</p>
   </main>
 
   <main id="modeSetupView" class="appShell modeSetupView" hidden>
@@ -63,7 +65,7 @@
     <header class="challengeTop">
       <button id="challengeQuitBtn" class="topLink" type="button">← タイトルへ</button>
       <div class="challengeTitle"><p id="challengeNumber">第1問 / 全10問</p><h1 id="challengeQuestion">何の絵文字でしょう？</h1></div>
-      <p class="challengeScore">正解 <strong id="challengeScore">0</strong></p>
+      <div class="challengeSide"><button id="challengeSoundBtn" class="soundToggle" type="button" aria-pressed="true">🔊 音あり</button><p class="challengeScore">正解 <strong id="challengeScore">0</strong></p></div>
     </header>
     <div class="challengeBody">
       <div id="challengeArt" class="challengeArt">
@@ -83,7 +85,7 @@
         <button id="challengeNextBtn" class="button primary big" type="button">次へ</button>
       </div>
     </div>
-    <p id="challengeCredit" class="stageCredit">絵文字画像：<a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer">Twemoji</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）</p>
+    <p class="stageCredit"><span id="challengeCredit">絵文字画像：<a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer">Twemoji</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）</span><span class="seCredit">効果音：<a href="https://soundeffect-lab.info/" target="_blank" rel="noopener noreferrer">効果音ラボ</a></span></p>
   </main>
 
   <main id="resultView" class="appShell resultView" hidden>
@@ -199,22 +201,23 @@
           </section>
       </div>
     </details>
-    <p class="siteNote">絵文字・追加した旗の画像：<a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer">Twemoji</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）。画像の色を解析して色別に表示しています。動画に使うときは概要欄にも出典を載せてください。<button id="copyCreditBtn" class="smallLink" type="button">動画用クレジットをコピー</button><br>旗には国・地域・組織の図案が含まれます。同じ画像の旗は別名をまとめています。日本・スウェーデン・ドイツ・フランスの4問は図案を参照した試作画像です。問題名・検索語の一部は<a href="https://cldr.unicode.org/" target="_blank" rel="noopener noreferrer">Unicode CLDR</a>をもとにしています（<a href="licenses/UNICODE-LICENSE.txt" target="_blank" rel="noopener noreferrer">Unicode License V3</a>）。</p>
+    <p class="siteNote">絵文字・追加した旗の画像：<a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer">Twemoji</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）。画像の色を解析して色別に表示しています。効果音：<a href="https://soundeffect-lab.info/" target="_blank" rel="noopener noreferrer">効果音ラボ</a>。動画に使うときは概要欄にも出典を載せてください。<button id="copyCreditBtn" class="smallLink" type="button">動画用クレジットをコピー</button><br>旗には国・地域・組織の図案が含まれます。同じ画像の旗は別名をまとめています。日本・スウェーデン・ドイツ・フランスの4問は図案を参照した試作画像です。問題名・検索語の一部は<a href="https://cldr.unicode.org/" target="_blank" rel="noopener noreferrer">Unicode CLDR</a>をもとにしています（<a href="licenses/UNICODE-LICENSE.txt" target="_blank" rel="noopener noreferrer">Unicode License V3</a>）。</p>
   </main>
 
   <main id="stageView" class="stageView" hidden>
     <header class="stageTopbar">
       <button id="backBtn" class="topLink" type="button">← タイトルへ</button>
       <div class="stageTitle"><p>司会モード <span id="stageQueueIndicator"></span></p><h1 id="stageQuestion">何の絵文字でしょう？</h1></div>
-      <div class="stageTools"><button id="openAudienceBtn" class="button ghost" type="button">回答者ウィンドウを開く</button><button id="fullscreenBtn" class="button ghost" type="button">全画面</button></div>
+      <div class="stageTools"><button id="stageSoundBtn" class="soundToggle" type="button" aria-pressed="true">🔊 音あり</button><button id="openAudienceBtn" class="button ghost" type="button">回答者ウィンドウを開く</button><button id="fullscreenBtn" class="button ghost" type="button">全画面</button></div>
     </header>
     <div class="presenterBanner"><strong>司会の画面</strong><span id="audienceStatus" role="status">回答者用ウィンドウを画面共有してください。</span><span id="presenterAnswer" class="presenterAnswer"></span></div>
     <div class="presenterPreviewGrid">
       <section class="livePreview" aria-labelledby="livePreviewHeading">
         <div class="liveHead"><h2 id="livePreviewHeading" class="previewHeading"><span class="liveDot" aria-hidden="true"></span>回答者に見えている画面</h2><div id="stageProgress" class="stageProgress" role="status" aria-live="polite">① パレット</div></div>
-        <div class="stageArt"><canvas id="stageCanvas" aria-label="回答者にも表示されるクイズ画像"></canvas></div>
+        <div class="stageArt"><canvas id="stageCanvas" aria-label="回答者にも表示されるクイズ画像"></canvas><div id="stageJudgeMark" class="judgeMark" aria-hidden="true" hidden></div></div>
         <div id="stagePalette" class="stagePalette" aria-label="回答者にも反映する色の操作"></div>
         <div class="stageCue"><p id="stageInstruction" aria-live="polite">まずは使われている色を見てください。</p><div class="cueActions"><button id="showSharesBtn" class="button primary" type="button">色の割合を表示</button><button id="answerBtn" class="button primary" type="button">正解を表示</button></div></div>
+        <div class="hostJudge" role="group" aria-label="回答への判定"><strong>判定</strong><button id="hostCorrectBtn" class="button judgeO" type="button">○ 正解</button><button id="hostWrongBtn" class="button judgeX" type="button">× 不正解</button><small>O / X キーでも出せます。回答者用画面に○×が出て効果音が鳴ります。</small></div>
         <div id="answerCard" class="answerCard" role="status" aria-live="polite" hidden><span>正解</span><strong id="answerText"></strong></div>
         <nav class="stageControls subControls" aria-label="やり直し">
           <button id="undoBtn" type="button">↶ 一つ戻す</button>
@@ -235,7 +238,7 @@
       <button id="nextQuestionBtn" class="button primary" type="button">次の問題 →</button>
     </nav>
     <p class="presenterHint">← → キーでも前／次の問題へ移れます（どちらのウィンドウでも可）。回答者用画面はダブルクリックで全画面になります。</p>
-    <p id="stageCredit" class="stageCredit">絵文字画像：<a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer">Twemoji</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）</p>
+    <p class="stageCredit"><span id="stageCredit">絵文字画像：<a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener noreferrer">Twemoji</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）</span><span class="seCredit">効果音：<a href="https://soundeffect-lab.info/" target="_blank" rel="noopener noreferrer">効果音ラボ</a></span></p>
   </main>
 </body>
 </html>
