@@ -138,7 +138,7 @@ function startNewSet(){
 // app.js の importQueue から呼ばれる：読み込んだファイルは新しい問題群として扱う
 function onQueueImported(fileName){
   editingSetId=null;
-  $("setNameInput").value=fileName.replace(/\.json$/i,"").replace(/^色が戻るクイズ_/,"").slice(0,40);
+  $("setNameInput").value=fileName.replace(/\.json$/i,"").replace(/^(?:色が戻るクイズ|カラーパレットクイズ)_/,"").slice(0,40);
   queueSavedRevision=-1;
   setTimeout(renderSavedSets);
 }

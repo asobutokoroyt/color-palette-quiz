@@ -578,7 +578,7 @@ function downloadQueue(){
   if(!state.playlist.length)return;
   const project={type:"color-reveal-playlist-v1",questions:state.playlist.map(item=>({...item,labels:encodeBytes(item.labels)}))};
   const url=URL.createObjectURL(new Blob([JSON.stringify(project)],{type:"application/json"}));
-  const anchor=document.createElement("a");anchor.href=url;anchor.download=`色が戻るクイズ_${(typeof currentSetName==="function"&&currentSetName())||"問題群"}.json`;anchor.click();
+  const anchor=document.createElement("a");anchor.href=url;anchor.download=`カラーパレットクイズ_${(typeof currentSetName==="function"&&currentSetName())||"問題群"}.json`;anchor.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);note(`${state.playlist.length}問の保存用JSONを作成しました。ダウンロード先のファイルを確認してください。`);
 }
 async function importQueue(file){
@@ -615,7 +615,7 @@ function downloadProject(){
     image:sourceCanvas.toDataURL("image/png"),width:sourceCanvas.width,height:sourceCanvas.height,
     groups:state.groups.map(g=>({rgb:g.rgb})),labels:encodeBytes(state.labels),questionKind:state.questionKind,artwork:state.artwork};
   const url=URL.createObjectURL(new Blob([JSON.stringify(project)],{type:"application/json"}));
-  const anchor=document.createElement("a");anchor.href=url;anchor.download=`色が戻るクイズ_${project.answer||"問題"}.json`;anchor.click();
+  const anchor=document.createElement("a");anchor.href=url;anchor.download=`カラーパレットクイズ_${project.answer||"問題"}.json`;anchor.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);note("問題設定を保存しました。PNGと色分けを含むJSONです。");
 }
 async function importProject(file){
